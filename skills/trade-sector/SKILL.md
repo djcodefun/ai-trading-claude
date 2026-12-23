@@ -45,11 +45,18 @@ WebSearch: "sector ETF performance comparison XLK XLV XLF XLE XLY XLP XLI XLB XL
 Extract: performance for each of the 11 GICS sectors over 1-week, 1-month, 3-month, 6-month, and YTD timeframes.
 
 ### Step 2: Money Flow & Fund Flows
+**Always calculate flows with this script. Do not take flow figures from web searches or flow trackers, which lag and conflict:**
+```bash
+python ~/.claude/skills/trade/scripts/sector_flows.py <SECTOR ETF>   # one sector
+python ~/.claude/skills/trade/scripts/sector_flows.py all            # rotation overview, all 11
 ```
-WebSearch: "sector ETF fund flows inflows outflows <current month> <current year>"
-WebSearch: "<SECTOR ETF> fund flows institutional money movement"
-```
-Extract: which sectors are seeing net inflows vs outflows, magnitude of flows, trend direction (accelerating or decelerating).
+Add `--json <file>` for daily flows to chart.
+
+It uses State Street's daily shares outstanding. How to read it:
+- **Judge the flow test on the 21-day figure**, as a percentage of the fund: above +1% is an inflow, below -1% is an outflow, and in between is flat.
+- **Check the largest single day.** If one day makes up most of the 21-day total, say so. Large flows around quarter-end and options expiry often reverse.
+- State the "data through" date. It is usually one trading day behind prices.
+- If the script fails, say so and leave flows out. Never estimate them.
 
 ### Step 3: Economic Cycle Context
 ```
@@ -83,6 +90,21 @@ WebSearch: "<SECTOR> sector best stocks buy analysts rating"
 Extract: top 5-10 stocks by momentum, analyst consensus on each, key metrics for each.
 
 ### Step 7: Sector Breadth & Internals
+**Always calculate breadth with this script. Do not rely on web searches for it:**
+```bash
+python ~/.claude/skills/trade/scripts/sector_breadth.py <SECTOR ETF>   # one sector
+python ~/.claude/skills/trade/scripts/sector_breadth.py all            # rotation overview, all 11
+```
+Add `--json <file>` for a year of daily history to chart.
+
+The headline measure is the **percentage of the sector's stocks above their 40-day moving average**, a sector version of TC2000's T2108. Report the value, the count (such as 20/22), and the readings 5 and 21 trading days ago. Zones:
+- **70% or more: overbought.** Broad strength, but new buying carries more pullback risk.
+- **20% or less: oversold.** Broad weakness, where rebounds often start. Not a buy signal alone.
+- **Between: neutral.** The direction matters more than the level.
+
+Small sectors move in big steps (one stock in Energy is about 5 points), so always show the count. If the script fails, say so and leave the figure out. Never estimate it.
+
+Optional extra context:
 ```
 WebSearch: "<SECTOR> sector breadth advance decline new highs new lows"
 WebSearch: "<SECTOR> stocks above 50 day moving average 200 day"
@@ -203,6 +225,7 @@ Generate a file named `TRADE-SECTOR-<SECTOR>.md` (or `TRADE-SECTOR-ROTATION.md` 
 ### Sector Breadth Indicators
 | Metric | Value | Signal |
 |--------|-------|--------|
+| **% of Stocks Above 40-Day MA (sector T2108)** | <X%> (<count>/<total>); <X%> 5 days ago, <X%> 21 days ago | <Overbought (>=70%) / Neutral / Oversold (<=20%)> |
 | % of Stocks Above 50-Day MA | <X%> | <Healthy (>60%) / Neutral (40-60%) / Weak (<40%)> |
 | % of Stocks Above 200-Day MA | <X%> | <signal> |
 | Sector Advance/Decline Ratio | <X> | <signal> |

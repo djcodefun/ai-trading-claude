@@ -220,7 +220,7 @@ JSONEOF
 Execute the Python PDF generator:
 
 ```bash
-python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py
+python ~/.claude/skills/trade/scripts/generate_trade_pdf.py
 ```
 
 The script reads from `/tmp/trade_report_data.json` and outputs `TRADE-REPORT.pdf` in the current directory.
@@ -359,7 +359,7 @@ For each analyzed stock:
 - **No TRADE-*.md files**: "No analysis files found. Run `/trade analyze <ticker>` first to generate analysis data."
 - **Python not available**: "Python3 is required for PDF generation. Please install Python3."
 - **ReportLab not installed**: "Installing reportlab... [auto-install]. If this fails, run: `pip3 install reportlab`"
-- **PDF generation fails**: Show the Python error and suggest: "Try running: `python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py` manually to debug."
+- **PDF generation fails**: Show the Python error and suggest: "Try running: `python ~/.claude/skills/trade/scripts/generate_trade_pdf.py` manually to debug."
 - **JSON parse error**: "Error parsing [FILENAME]. The file may be malformed. Skipping and continuing with other files."
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
