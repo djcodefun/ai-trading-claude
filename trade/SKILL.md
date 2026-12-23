@@ -100,6 +100,6 @@ All outputs must follow these rules:
 ## File Output
 
 All markdown outputs saved to the current working directory.
-PDF reports generated via `Bash(python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py)`.
+PDF reports generated via `Bash(python ~/.claude/skills/trade/scripts/generate_trade_pdf.py)`.
 
 **DISCLAIMER:** This tool provides AI-generated research and analysis for educational purposes only. It is not financial advice. Past performance does not indicate future results. Always consult a licensed financial advisor before making investment decisions.
